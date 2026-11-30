@@ -1,9 +1,9 @@
 ---
 import '../styles/global.css';
 import { site, whatsapp } from '../data/site';
+
 const { title, description, canonical = site.domain + Astro.url.pathname, image = site.image, schema } = Astro.props;
 const defaultSchema = {
-  '@context': 'https://schema.org',
   '@type': ['BeautySalon', 'LocalBusiness'],
   '@id': `${site.domain}/#business`,
   name: site.name,
@@ -11,37 +11,130 @@ const defaultSchema = {
   telephone: '+55 13 99163-0136',
   taxID: site.cnpj,
   image: site.domain + site.image,
-  address: { '@type': 'PostalAddress', streetAddress: 'Av. Dom Pedro I, 1785, sala 406', addressLocality: 'Guarujá', addressRegion: 'SP', postalCode: '11440-002', addressCountry: 'BR' },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Av. Dom Pedro I, 1785, sala 406',
+    addressLocality: 'Guarujá',
+    addressRegion: 'SP',
+    postalCode: '11440-002',
+    addressCountry: 'BR'
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: -23.9824992,
+    longitude: -46.2347967
+  },
+  hasMap: 'https://www.google.com/maps?q=-23.9824992,-46.2347967',
   areaServed: { '@type': 'City', name: 'Guarujá' },
-  openingHours: ['Mo-Fr 08:00-21:00', 'Sa 08:00-18:00'],
-  sameAs: ['https://instagram.com/esteticagraziellediniz'],
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '5', bestRating: '5', ratingCount: '57' }
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: [
+        'https://schema.org/Monday',
+        'https://schema.org/Tuesday',
+        'https://schema.org/Wednesday',
+        'https://schema.org/Thursday',
+        'https://schema.org/Friday'
+      ],
+      opens: '08:00',
+      closes: '21:00'
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: 'https://schema.org/Saturday',
+      opens: '08:00',
+      closes: '18:00'
+    }
+  ],
+  sameAs: ['https://instagram.com/esteticagraziellediniz']
 };
+const structuredData = schema
+  ? { '@context': 'https://schema.org', '@graph': [defaultSchema, ...(schema['@graph'] ?? [schema])] }
+  : { '@context': 'https://schema.org', ...defaultSchema };
+const absoluteImage = image.startsWith('http') ? image : site.domain + image;
 ---
 <!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href={canonical} />
-  <meta property="og:type" content="website" /><meta property="og:locale" content="pt_BR" />
-  <meta property="og:site_name" content={site.name} /><meta property="og:title" content={title} />
-  <meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
-  <meta property="og:image" content={image.startsWith('http') ? image : site.domain + image} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={absoluteImage} />
+  <meta property="og:image:alt" content={`${site.name} — estética na Enseada, Guarujá`} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={absoluteImage} />
   <link rel="icon" href="/images/logotipo-fundo-transparente.png" />
-  <script type="application/ld+json" set:html={JSON.stringify(schema ?? defaultSchema)}></script>
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
 </head>
 <body>
-  <header class="site-header"><nav class="wrap nav"><a class="brand" href="/">Grazielle Diniz<small>ESTÉTICA</small></a><div class="nav-links"><a href="/">Início</a><a href="/depilacao-laser-guaruja/">Depilação a laser</a><a href="/drenagem-linfatica-guaruja/">Drenagem Linfática</a><a href="/limpeza-de-pele-guaruja/">Limpeza de pele</a><a href="/blog/">Blog</a><a href="/contato/">Contato</a></div><button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button></nav></header>
-  <main><slot /></main>
-  <a class="floating-wa" href={whatsapp('Olá! Vim pelo site e gostaria de tirar algumas dúvidas.')} target="_blank" rel="noopener">WhatsApp</a>
-  <footer class="footer"><div class="wrap footer-grid"><div><a class="brand" href="/">Grazielle Diniz<small>ESTÉTICA</small></a><p>Estética e depilação a laser na Enseada, Guarujá.</p><p class="footer-cnpj"><span>CNPJ:</span> {site.cnpj}</p></div><div><strong>Atendimento</strong><p>{site.hours}</p><p>{site.address}</p></div><div><strong>Vamos conversar?</strong><p><a href={whatsapp('Olá! Gostaria de agendar uma avaliação.')} target="_blank" rel="noopener">Agendar pelo WhatsApp</a></p><p><a href="/contato/">Ver contato e localização</a></p></div></div></footer>
-  <script is:inline>document.querySelector('.menu-toggle')?.addEventListener('click',()=>{const n=document.querySelector('.nav-links');const b=document.querySelector('.menu-toggle');n?.classList.toggle('is-open');b?.setAttribute('aria-expanded',String(n?.classList.contains('is-open')))});</script>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Navegação principal">
+      <a class="brand" href="/" aria-label="Grazielle Diniz Estética — página inicial">Grazielle Diniz<small>ESTÉTICA</small></a>
+      <div class="nav-links" id="primary-navigation">
+        <a href="/">Início</a>
+        <a href="/depilacao-laser-guaruja/">Depilação a laser</a>
+        <a href="/drenagem-linfatica-guaruja/">Drenagem Linfática</a>
+        <a href="/limpeza-de-pele-guaruja/">Limpeza de pele</a>
+        <a href="/blog/">Blog</a>
+        <a href="/contato/">Contato</a>
+        <a class="btn nav-cta" href={whatsapp('Olá! Gostaria de agendar uma avaliação.')} target="_blank" rel="noopener">Agendar avaliação</a>
+      </div>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="primary-navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+  <main id="conteudo"><slot /></main>
+  <a class="floating-wa" href={whatsapp('Olá! Vim pelo site e gostaria de tirar algumas dúvidas.')} target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">WhatsApp</a>
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="/">Grazielle Diniz<small>ESTÉTICA</small></a>
+        <p>Estética e depilação a laser na Enseada, Guarujá.</p>
+        <p class="footer-cnpj"><span>CNPJ:</span> {site.cnpj}</p>
+      </div>
+      <div>
+        <strong>Atendimento</strong>
+        <p>{site.hours}</p>
+        <p>{site.address}</p>
+        <p><a href="https://www.google.com/maps?q=-23.9824992,-46.2347967" target="_blank" rel="noopener">Como chegar</a></p>
+      </div>
+      <div>
+        <strong>Vamos conversar?</strong>
+        <p><a href={whatsapp('Olá! Gostaria de agendar uma avaliação.')} target="_blank" rel="noopener">Agendar pelo WhatsApp</a></p>
+        <p><a href="tel:+5513991630136">(13) 99163-0136</a></p>
+        <p><a href="https://instagram.com/esteticagraziellediniz" target="_blank" rel="noopener">Instagram</a></p>
+        <p><a href="/contato/">Ver contato e localização</a></p>
+      </div>
+    </div>
+  </footer>
+  <script is:inline>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navigation = document.querySelector('.nav-links');
+    menuButton?.addEventListener('click', () => {
+      const isOpen = navigation?.classList.toggle('is-open') ?? false;
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+    });
+    navigation?.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navigation.classList.remove('is-open');
+        menuButton?.setAttribute('aria-expanded', 'false');
+        menuButton?.setAttribute('aria-label', 'Abrir menu');
+      });
+    });
+  </script>
 </body>
 </html>
-<style>
-@media(max-width:800px){.nav-links.is-open{display:flex;position:absolute;top:68px;left:1rem;right:1rem;flex-direction:column;align-items:stretch;gap:0;padding:.6rem;background:#fff;border:1px solid var(--gd-line);border-radius:14px;box-shadow:var(--gd-shadow)}.nav-links.is-open a{padding:.7rem}}
-</style>

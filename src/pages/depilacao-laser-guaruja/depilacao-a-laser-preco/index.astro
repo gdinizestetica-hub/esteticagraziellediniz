@@ -1,0 +1,208 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { site, whatsapp } from '../../../data/site';
+
+const canonical = `${site.domain}/depilacao-laser-guaruja/depilacao-a-laser-preco/`;
+const title = 'Depilação a Laser: Preços e Pacotes em Guarujá | Grazielle Diniz';
+const description = 'Confira preços de depilação a laser em Guarujá: pacotes de 5 sessões, valores por região, formas de pagamento e sessão avulsa na Enseada.';
+
+const packages = [
+  { name: 'Essencial 1', areas: 'Meia perna, virilha completa, perianal, axilas e buço.', total: 'R$ 1.329,42', perSession: 'R$ 265,88' },
+  { name: 'Essencial 2', areas: 'Virilha completa, perianal, axilas e buço.', total: 'R$ 994,67', perSession: 'R$ 198,94' },
+  { name: 'Essencial 3', areas: 'Virilha completa, perianal e axilas.', total: 'R$ 874,98', perSession: 'R$ 175,00' },
+  { name: 'Braço Completo', areas: 'Braço e antebraço.', total: 'R$ 899,10', perSession: 'R$ 179,82' },
+  { name: 'Rosto Completo', areas: 'Buço, mento, costeletas e maçã do rosto.', total: 'R$ 628,42', perSession: 'R$ 125,68' },
+  { name: 'Perna Completa', areas: 'Coxas e meia perna.', total: 'R$ 999,10', perSession: 'R$ 199,82' },
+  { name: 'Barba Completa', areas: 'Pescoço/faixa da barba, buço, mento, costeletas e maçã do rosto.', total: 'R$ 978,17', perSession: 'R$ 195,63' },
+  { name: 'Tronco', areas: 'Tórax e abdômen.', total: 'R$ 999,10', perSession: 'R$ 199,82' },
+  { name: 'Costas Completas', areas: 'Costas superior e inferior.', total: 'R$ 1.079,10', perSession: 'R$ 215,82' }
+];
+
+const faqs = [
+  ['O pacote tem quantas sessões?', 'Cada pacote divulgado nesta página é composto por um ciclo de 5 sessões. Ao final do ciclo, fazemos uma reavaliação personalizada.'],
+  ['O preço é por sessão ou pelo pacote?', 'O preço principal exibido é o total do pacote com 5 sessões. O valor por sessão é apresentado apenas para facilitar a comparação.'],
+  ['Como saber qual pacote é adequado para mim?', 'Conversamos sobre as regiões desejadas e suas características para orientar a melhor combinação. Fale comigo pelo WhatsApp para receber atendimento.'],
+  ['Quanto custa depilação a laser no Guarujá?', 'Os valores dos pacotes com 5 sessões estão publicados nesta página e variam conforme as regiões e combinações escolhidas.'],
+  ['Quantas sessões são necessárias?', 'O protocolo completo costuma levar de 8 a 10 sessões, com variação conforme a resposta individual. A contratação é feita em ciclos de 5 sessões.'],
+  ['Posso fazer uma sessão avulsa?', 'Sim. Temos uma condição especial para a primeira sessão avulsa. Entre em contato pelo WhatsApp para consultar a região desejada.'],
+  ['Onde fica a depilação a laser em Guarujá?', 'O atendimento é realizado na Enseada, em Guarujá, na Avenida Dom Pedro I, 1785, Sala 406.']
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': canonical,
+      url: canonical,
+      name: 'Depilação a Laser: Preços e Pacotes em Guarujá',
+      description: 'Preços e pacotes de depilação a laser em ciclos de 5 sessões na Estética Grazielle Diniz, em Guarujá.',
+      inLanguage: 'pt-BR',
+      isPartOf: { '@type': 'WebSite', '@id': `${site.domain}/#website`, name: site.name, url: site.domain }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonical}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: `${site.domain}/` },
+        { '@type': 'ListItem', position: 2, name: 'Depilação a Laser em Guarujá', item: `${site.domain}/depilacao-laser-guaruja/` },
+        { '@type': 'ListItem', position: 3, name: 'Preços e Pacotes', item: canonical }
+      ]
+    },
+    {
+      '@type': 'Service',
+      '@id': `${canonical}#service`,
+      name: 'Depilação a laser',
+      serviceType: 'Depilação a laser',
+      areaServed: { '@type': 'City', name: 'Guarujá' },
+      provider: { '@id': `${site.domain}/#business` },
+      url: canonical
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(([question, answer]) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer }
+      }))
+    }
+  ]
+};
+---
+
+<SiteLayout title={title} description={description} canonical={canonical} image="/images/foto-profissional-atual.jpg" schema={schema}>
+  <section class="price-hero">
+    <div class="wrap price-hero-grid">
+      <div class="price-hero-copy">
+        <p class="eyebrow">Depilação a laser em Guarujá</p>
+        <h1>Preços e pacotes de depilação a laser</h1>
+        <p>Escolha o pacote que combina com o seu momento e cuide da sua pele com acompanhamento na Enseada, Guarujá.</p>
+        <div class="price-hero-actions">
+          <a class="btn" href="#pacotes">Ver pacotes e preços</a>
+          <a class="text-link" href="#avulsa">Conhecer sessão avulsa <span>→</span></a>
+        </div>
+      </div>
+      <figure class="price-hero-image">
+        <img src="/images/foto-profissional-atual.jpg" alt="Grazielle Diniz realizando um atendimento de depilação a laser" width="800" height="1067" loading="eager" fetchpriority="high" />
+        <figcaption>Atendimento na Enseada · Guarujá</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section price-packages" id="pacotes">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Pacotes de depilação a laser</p>
+        <h2>Ciclos modulares de 5 sessões</h2>
+        <p>Os valores abaixo são o preço padrão do pacote com 5 sessões. A indicação da área e do protocolo ideal é confirmada na avaliação.</p>
+      </div>
+      <div class="price-package-grid">
+        {packages.map((item) => (
+          <article class="price-package">
+            <div>
+              <span class="price-package-label">Pacote · 5 sessões</span>
+              <h3>{item.name}</h3>
+              <p>{item.areas}</p>
+            </div>
+            <div class="price-package-value">
+              <span>Valor do pacote</span>
+              <strong>{item.total}</strong>
+              <small>{item.perSession} por sessão</small>
+            </div>
+            <a class="card-link" href={whatsapp(`Olá! Gostaria de saber mais sobre o pacote ${item.name} de depilação a laser.`)} target="_blank" rel="noopener">Consultar este pacote →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section sand price-explainer">
+    <div class="wrap price-explainer-grid">
+      <div>
+        <p class="eyebrow">Preços por região</p>
+        <h2>Quanto custa a depilação a laser no Guarujá?</h2>
+        <p>Os pacotes de depilação a laser da Estética Grazielle Diniz são organizados em ciclos de 5 sessões. Os valores variam de acordo com as regiões escolhidas, com opções para áreas como meia perna, virilha completa, perianal, axilas, buço, braço, rosto, barba, tronco e costas.</p>
+      </div>
+      <div>
+        <h3>Preços de depilação a laser por região</h3>
+        <p>Para quem pesquisa depilação a laser na virilha, axila, perna, rosto, barba ou braço em Guarujá, os cards acima mostram os combos e suas combinações de áreas. O valor informado é referente ao pacote com 5 sessões; o valor por sessão aparece abaixo do total para facilitar a comparação. A composição final é confirmada na avaliação, de acordo com a área a ser tratada.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section price-cycle">
+    <div class="wrap price-cycle-grid">
+      <div class="price-cycle-number">05</div>
+      <div>
+        <p class="eyebrow">Planejamento do tratamento</p>
+        <h2>Por que trabalhamos com ciclos de 5 sessões?</h2>
+        <p>O protocolo completo costuma levar de 8 a 10 sessões. Facilitamos em ciclos modulares de 5 sessões para acompanhar sua evolução sem contratos longos, com reavaliação ao final.</p>
+        <p>A resposta ao laser varia conforme a região, o ciclo de crescimento dos pelos e as características individuais. Por isso, ao concluir a 5ª sessão, avaliamos sua evolução para indicar a continuidade mais adequada ou apenas manutenções pontuais.</p>
+        <a class="card-link" href="/depilacao-laser-guaruja/">Saiba mais sobre como funciona a depilação a laser em Guarujá →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sage price-payments">
+    <div class="wrap">
+      <div class="section-head centered">
+        <p class="eyebrow">Formas de pagamento</p>
+        <h2>Escolha a condição que combina com o seu planejamento.</h2>
+      </div>
+      <div class="price-payment-grid">
+        <article class="price-payment"><span>01</span><h3>Pix</h3><p>Pagamento à vista.</p></article>
+        <article class="price-payment"><span>02</span><h3>Pix Parcelado</h3><p>Parcelamento via Pix, com datas combinadas.</p></article>
+        <article class="price-payment"><span>03</span><h3>Crédito Recorrente</h3><p>Mensal, sem comprometer o limite total do cartão.</p></article>
+        <article class="price-payment"><span>04</span><h3>Cartão de crédito</h3><p>Em até 5x sem juros.</p></article>
+        <article class="price-payment"><span>05</span><h3>Dinheiro</h3><p>Consulte as condições.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section price-single-session" id="avulsa">
+    <div class="wrap price-single-grid">
+      <div>
+        <p class="eyebrow">Quer experimentar primeiro?</p>
+        <h2>Gostaria de realizar uma sessão avulsa antes de contratar um pacote?</h2>
+        <p>Temos uma condição especial para você. Entre em contato pelo WhatsApp e converse sobre a região que deseja tratar.</p>
+      </div>
+      <a class="btn" href={whatsapp('Olá! Gostaria de consultar a condição para uma sessão avulsa de depilação a laser.')} target="_blank" rel="noopener">Falar sobre sessão avulsa</a>
+    </div>
+  </section>
+
+  <section class="section price-faq">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="eyebrow">Dúvidas frequentes</p>
+        <h2>Dúvidas sobre os pacotes</h2>
+        <p>Se ainda ficou alguma dúvida sobre valores, sessões ou áreas, fale pelo WhatsApp antes de escolher.</p>
+      </div>
+      <div class="faq">
+        {faqs.map(([question, answer]) => (
+          <details>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section sand price-location">
+    <div class="wrap price-location-grid">
+      <div>
+        <p class="eyebrow">Atendimento na Enseada</p>
+        <h2>Depilação a laser em Guarujá, com avaliação.</h2>
+        <p>{site.address}. {site.reference}</p>
+        <p>{site.hours}</p>
+      </div>
+      <div class="location-panel">
+        <p class="eyebrow">Próximo passo</p>
+        <h3>Quer conversar sobre as áreas que deseja tratar?</h3>
+        <p>Envie uma mensagem e tire suas dúvidas antes de agendar.</p>
+        <a href={whatsapp('Olá! Vi os preços de depilação a laser no site e gostaria de tirar uma dúvida.')} target="_blank" rel="noopener">Falar pelo WhatsApp →</a>
+        <a href="/contato/">Ver localização e contato →</a>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

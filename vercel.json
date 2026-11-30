@@ -11,6 +11,46 @@
       ],
       "destination": "https://esteticagraziellediniz.com.br/:path*",
       "permanent": true
+    },
+    {
+      "source": "/images/grazielle-diniz-esteticista-guaruja.webp",
+      "destination": "/images/foto-da-profissional-esteticista-grazielle-diniz-guaruja.png",
+      "permanent": true
+    },
+    {
+      "source": "/images/logo-grazielle-diniz.png",
+      "destination": "/images/logotipo-fundo-transparente.png",
+      "permanent": true
+    },
+    {
+      "source": "/images/video-poster-resultados-guaruja.webp",
+      "destination": "/images/foto-da-profissional-esteticista-grazielle-diniz-guaruja.png",
+      "permanent": true
+    },
+    {
+      "source": "/images/grazielle-diniz-esteticista-guaruja.png",
+      "destination": "/images/foto-da-profissional-esteticista-grazielle-diniz-guaruja.png",
+      "permanent": true
+    },
+    {
+      "source": "/images/grazielle-diniz-esteticista-jacarei.png",
+      "destination": "/images/foto-da-profissional-esteticista-grazielle-diniz-guaruja.png",
+      "permanent": true
+    },
+    {
+      "source": "/images/resultado-laser-1.webp",
+      "destination": "/images/resultado-laser-placeholder.svg",
+      "permanent": false
+    },
+    {
+      "source": "/images/resultado-laser-2.webp",
+      "destination": "/images/resultado-laser-placeholder.svg",
+      "permanent": false
+    },
+    {
+      "source": "/images/resultado-laser-3.webp",
+      "destination": "/images/resultado-laser-placeholder.svg",
+      "permanent": false
     }
   ]
 }
