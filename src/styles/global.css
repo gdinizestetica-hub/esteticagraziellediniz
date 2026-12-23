@@ -156,3 +156,49 @@ img.review-avatar{object-fit:cover}
 .treatment-row{grid-template-columns:1fr;gap:.7rem;padding:1.5rem 0}
 .treatment-actions{gap:1rem}
 }
+
+/* Direção MeuLaserDay (2026-12-23): topo mobile com logotipo centralizado e barrinha de menu, fundos alternados e foto de fundo */
+body{background-image:none}
+.home-hero,.hero,.section.sand,.page-hero,.section.sage{background-image:none}
+.home-intro{background:#fff}
+.home-treatments{background:#f4f0e8}
+.home-process{background:#e2eee9}
+.home-technology{background-image:linear-gradient(100deg,rgba(12,41,38,.92) 0%,rgba(12,41,38,.82) 52%,rgba(12,41,38,.55) 100%),url('/images/foto-profissional-atual.jpg');background-size:cover;background-position:center 30%;color:#fff}
+.home-technology h2,.home-technology .eyebrow{color:#fff}
+.home-technology p{color:#e7f2ee}
+.home-technology .card-link{color:#fff;border-bottom:1px solid rgba(255,255,255,.65)}
+.home-technology .tech-card{background:rgba(251,250,247,.94);color:var(--ink)}
+.home-technology .tech-card span{color:var(--text)}
+.home-technology .tech-label{color:var(--accent)!important}
+.home-testimonials{background:#fff}
+.home-location{background:#f4f0e8}
+.home-map-section{background:#fff}
+.home-faq{background:#e2eee9}
+.story-section{background:#f4f0e8}
+.treatment-faq{background:#fff}
+.treatment-map-section{background:#f4f0e8}
+.laser-offer{background-image:linear-gradient(100deg,rgba(12,41,38,.93) 0%,rgba(12,41,38,.84) 55%,rgba(12,41,38,.6) 100%),url('/images/foto-profissional-atual.jpg');background-size:cover;background-position:center 30%;color:#fff}
+.laser-offer h2{color:#fff}
+.laser-offer p{color:#e7f2ee}
+.laser-offer .btn{background:#fff;color:var(--ink)}
+.laser-offer .btn:hover{background:#e5f0eb}
+@media(max-width:800px){
+  .site-header{position:static;background:#fbfaf7;border-bottom:0;box-shadow:none;backdrop-filter:none;pointer-events:auto}
+  .site-header .nav{width:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:.9rem 0 0;gap:.55rem}
+  .site-header .brand{display:block;width:150px;height:80px}
+  .site-header .brand img{width:225px;height:150px;transform:translate(-37px,-28px)}
+  .site-header .menu-toggle{display:none}
+  .site-header .nav-links{display:flex;position:static;width:100%;flex-direction:row;align-items:center;justify-content:flex-start;gap:1.25rem;padding:.62rem 1rem;background:var(--ink);overflow-x:auto;white-space:nowrap;scrollbar-width:none;font-size:.72rem;letter-spacing:.05em}
+  .site-header .nav-links::-webkit-scrollbar{display:none}
+  .site-header .nav-links a{color:#fff;padding:0;flex:0 0 auto}
+  .site-header .nav-links a:hover{color:#cfe0dc;background:transparent}
+  .home-hero{min-height:78svh}
+  .home-hero-grid{min-height:78svh}
+  .hero{padding:3.2rem 0 4rem}
+  .page-hero{padding:3.2rem 0 3.5rem}
+  .blog-hero{padding:3.2rem 0 3rem}
+  .blog-post-header{padding:3.2rem 0 3rem}
+  .story-hero{padding:3.2rem 0 4rem}
+  .home-technology{background-position:center}
+  .laser-offer{background-position:center}
+}
