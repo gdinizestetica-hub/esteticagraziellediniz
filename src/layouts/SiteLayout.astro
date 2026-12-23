@@ -35,11 +35,46 @@ const defaultSchema = {
   <script type="application/ld+json" set:html={JSON.stringify(schema ?? defaultSchema)}></script>
 </head>
 <body>
-  <header class="site-header"><nav class="wrap nav"><a class="brand brand-logo" href="/" aria-label="Grazielle Diniz - Estética e Depilação a Laser, página inicial"><img src="/images/logotipo-fundo-transparente.png" alt="Grazielle Diniz - Estética e Depilação a Laser" width="1536" height="1024" /></a><div class="menu-bar"><button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false"><span class="menu-toggle-icon" aria-hidden="true">☰</span>Menu</button></div><div class="nav-links"><a href="/">Início</a><a href="/depilacao-laser-guaruja/">Depilação a laser</a><a href="/drenagem-linfatica-guaruja/">Drenagem Linfática</a><a href="/limpeza-de-pele-guaruja/">Limpeza de pele</a><a href="/blog/">Blog</a><a href="/contato/">Contato</a></div></nav></header>
+  <header class="site-header"><nav class="wrap nav"><a class="brand brand-logo" href="/" aria-label="Grazielle Diniz - Estética e Depilação a Laser, página inicial"><img src="/images/logotipo-fundo-transparente.png" alt="Grazielle Diniz - Estética e Depilação a Laser" width="1536" height="1024" /></a><div class="menu-bar"><button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false"><svg class="menu-toggle-icon" width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true" focusable="false"><path d="M1 1.5h16M1 7h16M1 12.5h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="menu-toggle-label">Menu</span></button></div><div class="nav-links"><a href="/">Início</a><a href="/depilacao-laser-guaruja/">Depilação a laser</a><a href="/drenagem-linfatica-guaruja/">Drenagem Linfática</a><a href="/limpeza-de-pele-guaruja/">Limpeza de pele</a><a href="/blog/">Blog</a><a href="/contato/">Contato</a></div></nav></header>
   <main><slot /></main>
   <a class="floating-wa is-hidden" href={whatsapp('Olá! Vim pelo site e gostaria de tirar algumas dúvidas.')} target="_blank" rel="noopener">WhatsApp</a>
   <noscript><style>.floating-wa.is-hidden{opacity:1;pointer-events:auto;transform:none}</style></noscript>
-  <footer class="footer"><div class="wrap footer-grid"><div><a class="brand brand-logo brand-logo-footer" href="/" aria-label="Grazielle Diniz - Estética e Depilação a Laser, página inicial"><img src="/images/logotipo-fundo-transparente.png" alt="Grazielle Diniz - Estética e Depilação a Laser" width="1536" height="1024" loading="lazy" /></a><p>Estética e depilação a laser na Enseada, Guarujá.</p><p class="footer-cnpj"><span>CNPJ:</span> {site.cnpj}</p></div><div><strong>Atendimento</strong><p>{site.hours}</p><p>{site.address}</p></div><div><strong>Vamos conversar?</strong><p><a href={whatsapp('Olá! Gostaria de agendar uma avaliação.')} target="_blank" rel="noopener">Agendar pelo WhatsApp</a></p><p><a href="/contato/">Ver contato e localização</a></p></div></div></footer>
+  <footer class="footer" id="rodape">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-logo brand-logo-footer" href="/" aria-label="Grazielle Diniz - Estética e Depilação a Laser, página inicial"><img src="/images/logotipo-fundo-transparente.png" alt="Grazielle Diniz - Estética e Depilação a Laser" width="1536" height="1024" loading="lazy" /></a>
+        <p>Estética e depilação a laser na Enseada, Guarujá.</p>
+        <p class="footer-cnpj"><span>CNPJ:</span> {site.cnpj}</p>
+      </div>
+      <nav class="footer-col" aria-label="Tratamentos">
+        <strong>Tratamentos</strong>
+        <ul>
+          <li><a href="/depilacao-laser-guaruja/">Depilação a laser</a></li>
+          <li><a href="/drenagem-linfatica-guaruja/">Drenagem Linfática</a></li>
+          <li><a href="/limpeza-de-pele-guaruja/">Limpeza de pele</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <strong>Atendimento</strong>
+        <p>{site.address}</p>
+        <p>{site.hours}</p>
+        <p><a href={whatsapp('Olá! Gostaria de agendar uma avaliação.')} target="_blank" rel="noopener">Agendar pelo WhatsApp</a></p>
+        <p><a href="/contato/">Ver contato e localização</a></p>
+      </div>
+      <div class="footer-col footer-payments">
+        <strong>Formas de pagamento</strong>
+        <ul>
+          <li>Cartão de Débito</li>
+          <li>Cartão de Crédito</li>
+          <li>Cartão de Crédito Recorrente (sem comprometer o limite do cartão)</li>
+          <li>Pix</li>
+          <li>Pix Recorrente</li>
+          <li>Dinheiro</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
   <script is:inline>
     const menuButton = document.querySelector('.menu-toggle');
     const navLinks = document.querySelector('.nav-links');

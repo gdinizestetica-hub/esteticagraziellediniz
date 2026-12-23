@@ -252,3 +252,20 @@ body{background-image:none}
   .google-review{flex-basis:92%}
   .home-technology-short{padding:2.6rem 0;background-position:center}
 }
+
+/* Rodada 2026-12-23: menu SVG alinhado e rodapé estruturado com formas de pagamento */
+.menu-toggle-icon{display:block;flex:0 0 auto;transform:translateY(4px)}
+.menu-toggle-label{display:block;line-height:1}
+.footer{padding:3.2rem 0 2.6rem}
+.footer-grid{grid-template-columns:1.35fr .85fr 1.1fr 1.15fr;gap:2.4rem;align-items:start}
+.footer-col strong{display:block;margin-bottom:.9rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.footer-col li{color:var(--text);font-size:.94rem;line-height:1.45}
+.footer-col p{margin:0 0 .55rem;font-size:.94rem;line-height:1.55}
+.footer-brand p{max-width:30ch}
+@media(max-width:800px){
+  .site-header .menu-toggle{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:.55rem;min-height:38px;height:38px;padding:0;line-height:1}
+  .footer{padding:2.6rem 0 2.2rem}
+  .footer-grid{grid-template-columns:1fr;gap:1.9rem}
+  .footer-brand p{max-width:none}
+}
