@@ -229,3 +229,26 @@ body{background-image:none}
   .site-header .nav-links.is-open a:hover{color:var(--ink);background:var(--accent-light)}
   .home-hero h1{font-size:clamp(1.8rem,8vw,2.6rem)}
 }
+
+/* Rodada 2026-12-23 noite: menu alinhado, hero enxuta, Sobre com foto, Acrus curto, carrossel infinito */
+.intro-photo img{display:block;width:100%;height:520px;object-fit:cover;object-position:center 15%;border-radius:18px}
+.home-technology-short{padding:3.2rem 0;background-image:linear-gradient(100deg,rgba(12,41,38,.93) 0%,rgba(12,41,38,.84) 55%,rgba(12,41,38,.6) 100%),url('/images/foto-profissional-atual.jpg');background-size:cover;background-position:center 30%;color:#fff}
+.home-technology-short h2{color:#fff;font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:.6rem}
+.home-technology-short p{color:#e7f2ee;margin:0;max-width:56ch}
+.home-technology-short .card-link{color:#fff;border-bottom:1px solid rgba(255,255,255,.65)}
+.testimonial-carousel{display:block}
+.testimonial-rail{scroll-snap-type:none}
+.google-review{flex-basis:340px}
+.home-hero .btn{padding:.68rem 1.1rem;font-size:.92rem}
+@media(max-width:800px){
+  .site-header .nav{padding:1.15rem 0 0;gap:.7rem}
+  .site-header .brand{margin-bottom:.35rem}
+  .site-header .menu-toggle{min-height:38px;height:38px;padding:0;line-height:1;align-items:center}
+  .menu-toggle-icon{display:inline-flex;align-items:center;height:1em;font-size:.95rem;line-height:1;transform:translateY(-1px)}
+  .home-hero h1{font-size:clamp(1.65rem,7.2vw,2.35rem)}
+  .home-hero-grid{padding:2rem 0 2.6rem}
+  .home-hero .hero-actions{margin-top:1rem}
+  .intro-photo img{height:400px}
+  .google-review{flex-basis:92%}
+  .home-technology-short{padding:2.6rem 0;background-position:center}
+}
