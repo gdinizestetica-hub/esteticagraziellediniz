@@ -15,7 +15,7 @@ const defaultSchema = {
   areaServed: { '@type': 'City', name: 'Guarujá' },
   openingHours: ['Mo-Fr 08:00-21:00', 'Sa 08:00-18:00'],
   sameAs: ['https://instagram.com/esteticagraziellediniz'],
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '5', bestRating: '5', ratingCount: '57' }
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: '5', bestRating: '5', ratingCount: '67' }
 };
 ---
 <!doctype html>
@@ -35,10 +35,10 @@ const defaultSchema = {
   <script type="application/ld+json" set:html={JSON.stringify(schema ?? defaultSchema)}></script>
 </head>
 <body>
-  <header class="site-header"><nav class="wrap nav"><a class="brand" href="/">Grazielle Diniz<small>ESTÉTICA</small></a><div class="nav-links"><a href="/">Início</a><a href="/depilacao-laser-guaruja/">Depilação a laser</a><a href="/drenagem-linfatica-guaruja/">Drenagem Linfática</a><a href="/limpeza-de-pele-guaruja/">Limpeza de pele</a><a href="/blog/">Blog</a><a href="/contato/">Contato</a></div><button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button></nav></header>
+  <header class="site-header"><nav class="wrap nav"><a class="brand brand-logo" href="/" aria-label="Grazielle Diniz - Estética e Depilação a Laser, página inicial"><img src="/images/logotipo-fundo-transparente.png" alt="Grazielle Diniz - Estética e Depilação a Laser" width="1536" height="1024" /></a><div class="nav-links"><a href="/">Início</a><a href="/depilacao-laser-guaruja/">Depilação a laser</a><a href="/drenagem-linfatica-guaruja/">Drenagem Linfática</a><a href="/limpeza-de-pele-guaruja/">Limpeza de pele</a><a href="/blog/">Blog</a><a href="/contato/">Contato</a></div><button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button></nav></header>
   <main><slot /></main>
   <a class="floating-wa" href={whatsapp('Olá! Vim pelo site e gostaria de tirar algumas dúvidas.')} target="_blank" rel="noopener">WhatsApp</a>
-  <footer class="footer"><div class="wrap footer-grid"><div><a class="brand" href="/">Grazielle Diniz<small>ESTÉTICA</small></a><p>Estética e depilação a laser na Enseada, Guarujá.</p><p class="footer-cnpj"><span>CNPJ:</span> {site.cnpj}</p></div><div><strong>Atendimento</strong><p>{site.hours}</p><p>{site.address}</p></div><div><strong>Vamos conversar?</strong><p><a href={whatsapp('Olá! Gostaria de agendar uma avaliação.')} target="_blank" rel="noopener">Agendar pelo WhatsApp</a></p><p><a href="/contato/">Ver contato e localização</a></p></div></div></footer>
+  <footer class="footer"><div class="wrap footer-grid"><div><a class="brand brand-logo brand-logo-footer" href="/" aria-label="Grazielle Diniz - Estética e Depilação a Laser, página inicial"><img src="/images/logotipo-fundo-transparente.png" alt="Grazielle Diniz - Estética e Depilação a Laser" width="1536" height="1024" loading="lazy" /></a><p>Estética e depilação a laser na Enseada, Guarujá.</p><p class="footer-cnpj"><span>CNPJ:</span> {site.cnpj}</p></div><div><strong>Atendimento</strong><p>{site.hours}</p><p>{site.address}</p></div><div><strong>Vamos conversar?</strong><p><a href={whatsapp('Olá! Gostaria de agendar uma avaliação.')} target="_blank" rel="noopener">Agendar pelo WhatsApp</a></p><p><a href="/contato/">Ver contato e localização</a></p></div></div></footer>
   <script is:inline>document.querySelector('.menu-toggle')?.addEventListener('click',()=>{const n=document.querySelector('.nav-links');const b=document.querySelector('.menu-toggle');n?.classList.toggle('is-open');b?.setAttribute('aria-expanded',String(n?.classList.contains('is-open')))});</script>
 </body>
 </html>

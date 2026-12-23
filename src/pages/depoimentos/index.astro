@@ -1,13 +1,13 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 const reviews = [
-  ['Priscila Bamondes','Drenagem e outros','Acompanho o trabalho da Grazielle há anos. Ela cria conexão, passa segurança e entrega resultado.'],
-  ['Jessica Pacheco','Drenagem linfática','Ambiente muito limpo, localização fácil e saí relaxada com a drenagem.'],
-  ['Paola Mariano','Depilação a laser','Na primeira sessão já percebi um resultado que superou minhas expectativas.']
+  ['Priscila Bamondes','https://lh3.googleusercontent.com/a/ACg8ocIaSgaH1i8Q1djGYAF9sS1KfLy5fT2vxByVVp_M2MNEjnIMYA=s120-c-rp-mo-br100','Drenagem e outros','Acompanho o trabalho da Grazielle há anos. Ela cria conexão, passa segurança e entrega resultado.'],
+  ['Jessica Pacheco','https://lh3.googleusercontent.com/a-/ALV-UjXnTxVgNzsK6Y4jPOKClsPGbu-cA4zsXzrQt-RPws282PMM6gbKKQ=s120-c-rp-mo-br100','Drenagem linfática','Ambiente muito limpo, localização fácil e saí relaxada com a drenagem.'],
+  ['Paola Mariano','https://lh3.googleusercontent.com/a-/ALV-UjVU8zS3rJcquqOxMZuEXxPSP0FDYjWsIMHxEpo2JQkAuiGWA1U=s120-c-rp-mo-br100','Depilação a laser','Na primeira sessão já percebi um resultado que superou minhas expectativas.']
 ];
 ---
 <SiteLayout title="Depoimentos de Clientes | Grazielle Diniz no Guarujá" description="Veja depoimentos de clientes da Grazielle Diniz na Enseada, Guarujá - SP, sobre depilação a laser, drenagem linfática e limpeza de pele. Agende sua avaliação!">
 <section class="page-hero"><div class="wrap"><p class="eyebrow">Experiências reais</p><h1>Depoimentos de clientes</h1><p>Relatos sobre atendimento, ambiente e tratamentos realizados na Enseada.</p></div></section>
-<section class="section"><div class="wrap"><div class="cards">{reviews.map(([name,service,text])=><article class="card"><p class="quote">“{text}”</p><h3>{name}</h3><p>{service}</p></article>)}</div></div></section>
+<section class="section"><div class="wrap"><div class="cards">{reviews.map(([name,photo,service,text])=><article class="card"><div class="review-top"><span class="review-avatar-wrap"><span class="review-avatar">{name[0]}</span><img class="review-avatar review-avatar-img" src={photo} alt="" width="34" height="34" onerror="this.remove()" /></span><div><strong>{name}</strong><small>Avaliação do Google</small></div><span class="review-google">G</span></div><div class="stars" aria-label="5 de 5 estrelas">★★★★★</div><p class="quote">“{text}”</p><p>{service}</p></article>)}</div></div></section>
 <section class="section sand"><div class="wrap" style="text-align:center"><h2>Quer conhecer o atendimento?</h2><p style="margin-inline:auto">Fale pelo WhatsApp para tirar dúvidas e entender qual tratamento conversa com o seu objetivo.</p><a class="btn coral" href="https://wa.me/5513991630136" target="_blank" rel="noopener">Conversar pelo WhatsApp</a></div></section>
 </SiteLayout>
