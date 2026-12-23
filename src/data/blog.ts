@@ -1,6 +1,8 @@
 export const blogPosts = [
   {
     slug: 'depilacao-a-laser-doi',
+    seoTitle: 'Depilação a Laser Dói? O Que Influencia o Desconforto | Grazielle Diniz',
+    seoDescription: 'Depilação a laser dói? Entenda o que influencia o desconforto, como o resfriamento da ponteira ajuda e o que esperar na Enseada, Guarujá - SP.',
     date: '09 de julho de 2026',
     isoDate: '2026-07-09',
     category: 'Depilação a laser',
@@ -15,6 +17,8 @@ export const blogPosts = [
   },
   {
     slug: 'quantas-sessoes-depilacao-laser',
+    seoTitle: 'Quantas Sessões de Depilação a Laser São Necessárias? | Grazielle Diniz',
+    seoDescription: 'Quantas sessões de depilação a laser são necessárias? Entenda o ciclo de crescimento dos pelos, os intervalos e o que esperar de cada fase do tratamento.',
     date: '05 de julho de 2026',
     isoDate: '2026-07-05',
     category: 'Depilação a laser',
@@ -29,6 +33,8 @@ export const blogPosts = [
   },
   {
     slug: 'praia-depilacao-a-laser-cuidados',
+    seoTitle: 'Pode Ir à Praia Depois da Depilação a Laser? | Grazielle Diniz',
+    seoDescription: 'Pode ir à praia depois da depilação a laser? No Guarujá - SP, sol e mar fazem parte da rotina: veja os cuidados e o intervalo seguro após cada sessão.',
     date: '03 de julho de 2026',
     isoDate: '2026-07-03',
     category: 'Cuidados antes e depois',
@@ -42,6 +48,8 @@ export const blogPosts = [
   },
   {
     slug: 'laser-ou-cera',
+    seoTitle: 'Laser ou Cera: Qual Vale Mais a Pena? | Grazielle Diniz',
+    seoDescription: 'Laser ou cera, qual vale mais a pena? Compare rotina, frequência, conforto, foliculite e custo ao longo do tempo para escolher com segurança.',
     date: '01 de julho de 2026',
     isoDate: '2026-07-01',
     category: 'Comparativos',
