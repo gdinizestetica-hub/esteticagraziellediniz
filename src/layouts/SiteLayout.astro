@@ -35,13 +35,33 @@ const defaultSchema = {
   <script type="application/ld+json" set:html={JSON.stringify(schema ?? defaultSchema)}></script>
 </head>
 <body>
-  <header class="site-header"><nav class="wrap nav"><a class="brand brand-logo" href="/" aria-label="Grazielle Diniz - Estética e Depilação a Laser, página inicial"><img src="/images/logotipo-fundo-transparente.png" alt="Grazielle Diniz - Estética e Depilação a Laser" width="1536" height="1024" /></a><div class="nav-links"><a href="/">Início</a><a href="/depilacao-laser-guaruja/">Depilação a laser</a><a href="/drenagem-linfatica-guaruja/">Drenagem Linfática</a><a href="/limpeza-de-pele-guaruja/">Limpeza de pele</a><a href="/blog/">Blog</a><a href="/contato/">Contato</a></div><button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button></nav></header>
+  <header class="site-header"><nav class="wrap nav"><a class="brand brand-logo" href="/" aria-label="Grazielle Diniz - Estética e Depilação a Laser, página inicial"><img src="/images/logotipo-fundo-transparente.png" alt="Grazielle Diniz - Estética e Depilação a Laser" width="1536" height="1024" /></a><div class="menu-bar"><button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false"><span class="menu-toggle-icon" aria-hidden="true">☰</span>Menu</button></div><div class="nav-links"><a href="/">Início</a><a href="/depilacao-laser-guaruja/">Depilação a laser</a><a href="/drenagem-linfatica-guaruja/">Drenagem Linfática</a><a href="/limpeza-de-pele-guaruja/">Limpeza de pele</a><a href="/blog/">Blog</a><a href="/contato/">Contato</a></div></nav></header>
   <main><slot /></main>
-  <a class="floating-wa" href={whatsapp('Olá! Vim pelo site e gostaria de tirar algumas dúvidas.')} target="_blank" rel="noopener">WhatsApp</a>
+  <a class="floating-wa is-hidden" href={whatsapp('Olá! Vim pelo site e gostaria de tirar algumas dúvidas.')} target="_blank" rel="noopener">WhatsApp</a>
+  <noscript><style>.floating-wa.is-hidden{opacity:1;pointer-events:auto;transform:none}</style></noscript>
   <footer class="footer"><div class="wrap footer-grid"><div><a class="brand brand-logo brand-logo-footer" href="/" aria-label="Grazielle Diniz - Estética e Depilação a Laser, página inicial"><img src="/images/logotipo-fundo-transparente.png" alt="Grazielle Diniz - Estética e Depilação a Laser" width="1536" height="1024" loading="lazy" /></a><p>Estética e depilação a laser na Enseada, Guarujá.</p><p class="footer-cnpj"><span>CNPJ:</span> {site.cnpj}</p></div><div><strong>Atendimento</strong><p>{site.hours}</p><p>{site.address}</p></div><div><strong>Vamos conversar?</strong><p><a href={whatsapp('Olá! Gostaria de agendar uma avaliação.')} target="_blank" rel="noopener">Agendar pelo WhatsApp</a></p><p><a href="/contato/">Ver contato e localização</a></p></div></div></footer>
-  <script is:inline>document.querySelector('.menu-toggle')?.addEventListener('click',()=>{const n=document.querySelector('.nav-links');const b=document.querySelector('.menu-toggle');n?.classList.toggle('is-open');b?.setAttribute('aria-expanded',String(n?.classList.contains('is-open')))});</script>
+  <script is:inline>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuButton?.addEventListener('click', () => {
+      const open = navLinks?.classList.toggle('is-open');
+      menuButton.setAttribute('aria-expanded', String(Boolean(open)));
+      menuButton.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    });
+    navLinks?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      navLinks.classList.remove('is-open');
+      menuButton?.setAttribute('aria-expanded', 'false');
+      menuButton?.setAttribute('aria-label', 'Abrir menu');
+    }));
+    const floatingWa = document.querySelector('.floating-wa');
+    const firstSection = document.querySelector('main > section');
+    if (floatingWa && firstSection && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        floatingWa.classList.toggle('is-hidden', entry.isIntersecting);
+      }, { threshold: 0 }).observe(firstSection);
+    } else {
+      floatingWa?.classList.remove('is-hidden');
+    }
+  </script>
 </body>
 </html>
-<style>
-@media(max-width:800px){.nav-links.is-open{display:flex;position:absolute;top:68px;left:1rem;right:1rem;flex-direction:column;align-items:stretch;gap:0;padding:.6rem;background:#fff;border:1px solid var(--gd-line);border-radius:14px;box-shadow:var(--gd-shadow)}.nav-links.is-open a{padding:.7rem}}
-</style>

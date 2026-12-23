@@ -202,3 +202,30 @@ body{background-image:none}
   .home-technology{background-position:center}
   .laser-offer{background-position:center}
 }
+
+/* Ajustes finos mobile e home (2026-12-23) */
+.menu-bar{display:none}
+.floating-wa{transition:opacity .25s ease,transform .25s ease}
+.floating-wa.is-hidden{opacity:0;pointer-events:none;transform:translateY(.75rem)}
+.home-hero h1{font-size:clamp(2rem,3.2vw,3.3rem)}
+.location-map.no-heading iframe{height:100%}
+.home-location h2{margin-bottom:.8rem}
+.home-location p{margin:.35rem 0}
+.home-final-cta{padding:3rem 0;background:#fff}
+.home-final-cta .btn{margin-top:0}
+.footer{background:#fbfaf7;color:var(--ink);border-top:1px solid var(--line)}
+.footer p,.footer a{color:var(--text)}
+.footer strong{color:var(--ink)}
+.footer a:hover{color:var(--ink);text-decoration:underline}
+.brand-logo-footer{background:transparent;border-radius:0}
+@media(max-width:800px){
+  .site-header .nav{position:relative;gap:0}
+  .site-header .menu-bar{display:block;width:100%;background:var(--ink)}
+  .site-header .menu-toggle{display:flex;flex-direction:row;width:100%;min-height:44px;align-items:center;justify-content:center;gap:.55rem;border:0;border-radius:0;background:transparent;color:#fff;font:700 .78rem 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+  .menu-toggle-icon{font-size:1.05rem;line-height:1}
+  .site-header .nav-links{display:none}
+  .site-header .nav-links.is-open{display:flex;position:absolute;top:100%;left:1rem;right:1rem;z-index:60;flex-direction:column;align-items:stretch;gap:0;padding:.5rem;background:rgba(255,255,255,.98);border:1px solid var(--line);border-radius:0 0 14px 14px;box-shadow:var(--shadow);white-space:normal;overflow:visible}
+  .site-header .nav-links.is-open a{color:var(--ink);padding:.7rem;flex:none}
+  .site-header .nav-links.is-open a:hover{color:var(--ink);background:var(--accent-light)}
+  .home-hero h1{font-size:clamp(1.8rem,8vw,2.6rem)}
+}
