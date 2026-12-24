@@ -363,3 +363,22 @@ h2{font-size:clamp(1.85rem,3vw,2.85rem)}
   .story-hero-photo{width:min(70%,255px);height:228px;margin-inline:auto}
   .hero,.page-hero,.blog-hero,.blog-post-header{padding-top:1.7rem}
 }
+
+/* Rodada 2026-12-24: Sobre no meio-termo, foto presente sem sobra nem rolagem */
+@media(min-width:801px){
+  .story-hero{padding:7rem 0 2.8rem}
+  .story-hero-grid{grid-template-columns:minmax(0,1fr) minmax(320px,405px);gap:4rem}
+  .story-hero h1{font-size:clamp(2.5rem,3.6vw,3.35rem);line-height:1.05;margin:.4rem 0 1rem}
+  .story-lead{font-size:1.06rem;line-height:1.65;margin-bottom:1.5rem}
+  .story-hero-photo{height:min(70vh,540px)}
+  .hero{padding:7.3rem 0 3.4rem}
+  .hero-media img{max-height:460px}
+}
+@media(max-width:800px){
+  .story-hero{padding:1.6rem 0 2.2rem}
+  .story-hero-grid{gap:1.5rem}
+  .story-hero h1{font-size:clamp(1.95rem,8.2vw,2.3rem);line-height:1.06;margin:.35rem 0 .8rem}
+  .story-lead{font-size:1rem;line-height:1.6;margin-bottom:1.15rem}
+  .story-hero .btn{padding:.78rem 1.15rem}
+  .story-hero-photo{width:min(88%,330px);height:320px;margin-inline:auto}
+}
