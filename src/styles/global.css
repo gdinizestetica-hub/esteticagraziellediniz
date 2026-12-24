@@ -382,3 +382,43 @@ h2{font-size:clamp(1.85rem,3vw,2.85rem)}
   .story-hero .btn{padding:.78rem 1.15rem}
   .story-hero-photo{width:min(88%,330px);height:320px;margin-inline:auto}
 }
+
+/* Rodada 2026-12-24: backgrounds desvanecendo entre seções, sem corte reto de cor.
+   Cada fundo sólido entra e sai pelo marfim (#fbfaf7); seções vizinhas se encontram
+   na mesma cor e a troca de tom acontece em gradiente, como no MeuLaserDay. */
+:root{--fade-edge:#fbfaf7;--fade-bege:#f5efe5;--fade-bege-fundo:#f3ecdf;--fade-verde:#e7f0eb;--fade-verde-fundo:#dfece5;--fade-branco:#fffdf9}
+
+/* Aberturas: gradiente editorial mantido, base desvanecendo para o marfim */
+.home-hero,.hero,.page-hero,.blog-hero,.blog-post-header,.story-hero{background:radial-gradient(720px 420px at 88% 8%,rgba(190,220,214,.5),rgba(190,220,214,0) 62%),radial-gradient(620px 380px at 4% 92%,rgba(232,216,190,.55),rgba(232,216,190,0) 64%),linear-gradient(180deg,#fbfaf7 0%,#f5efe5 58%,#f8f3ea 86%,var(--fade-edge) 100%)}
+.story-hero{border-bottom:0}
+
+/* Seções bege: marfim nas bordas, bege no miolo */
+.section.sand,.home-treatments,.home-location,.story-section,.treatment-map-section,.story-links,.article{background:linear-gradient(180deg,var(--fade-edge) 0,var(--fade-bege) 110px,var(--fade-bege-fundo) calc(100% - 110px),var(--fade-edge) 100%)}
+
+/* Seções verde suave: marfim nas bordas, verde no miolo */
+.section.sage,.home-process,.home-faq,.laser-day-section,.blog-post-cta{background:linear-gradient(180deg,var(--fade-edge) 0,var(--fade-verde) 110px,var(--fade-verde-fundo) calc(100% - 110px),var(--fade-edge) 100%)}
+
+/* Seções claras: branco quente desvanecendo para o marfim nas bordas */
+.home-intro,.home-testimonials,.home-map-section,.contact-map-section,.treatment-faq,.section:not(.sand):not(.sage):not(.laser-offer):not(.laser-day-section):not(.home-treatments):not(.home-process):not(.home-faq):not(.home-location):not(.story-section):not(.treatment-map-section){background:linear-gradient(180deg,var(--fade-edge) 0,var(--fade-branco) 90px,var(--fade-branco) calc(100% - 90px),var(--fade-edge) 100%)}
+.blog-index{background:linear-gradient(180deg,var(--fade-edge) 0,var(--fade-branco) 90px,var(--fade-branco) calc(100% - 90px),var(--fade-edge) 100%)}
+.home-final-cta{background:linear-gradient(180deg,var(--fade-edge) 0,#fff 90px,#fff calc(100% - 90px),var(--fade-edge) 100%)}
+
+/* Seções de foto com véu: foto some pelo fundo nas bordas superior e inferior */
+.home-technology,.home-technology-short,.laser-offer{position:relative;isolation:isolate}
+.home-technology:before,.home-technology-short:before,.laser-offer:before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,var(--fade-edge) 0,rgba(251,250,247,0) 120px,rgba(251,250,247,0) calc(100% - 120px),var(--fade-edge) 100%)}
+.home-technology>*,.home-technology-short>*,.laser-offer>*{position:relative;z-index:1}
+
+/* Fechamento escuro da Sobre: entra e sai desvanecendo para o marfim */
+.story-closing{position:relative;isolation:isolate}
+.story-closing:before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,var(--fade-edge) 0,rgba(251,250,247,0) 110px,rgba(251,250,247,0) calc(100% - 110px),var(--fade-edge) 100%)}
+.story-closing>*{position:relative;z-index:1}
+
+/* Rodapé claro sem linha dura separando da última seção */
+.footer{border-top:0;background:linear-gradient(180deg,var(--fade-edge) 0,#fbfaf7 70px)}
+
+@media(max-width:800px){
+  .section.sand,.home-treatments,.home-location,.story-section,.treatment-map-section,.story-links{background:linear-gradient(180deg,var(--fade-edge) 0,var(--fade-bege) 72px,var(--fade-bege-fundo) calc(100% - 72px),var(--fade-edge) 100%)}
+  .section.sage,.home-process,.home-faq,.laser-day-section{background:linear-gradient(180deg,var(--fade-edge) 0,var(--fade-verde) 72px,var(--fade-verde-fundo) calc(100% - 72px),var(--fade-edge) 100%)}
+  .home-technology:before,.home-technology-short:before,.laser-offer:before{background:linear-gradient(180deg,var(--fade-edge) 0,rgba(251,250,247,0) 84px,rgba(251,250,247,0) calc(100% - 84px),var(--fade-edge) 100%)}
+  .story-closing:before{background:linear-gradient(180deg,var(--fade-edge) 0,rgba(251,250,247,0) 76px,rgba(251,250,247,0) calc(100% - 76px),var(--fade-edge) 100%)}
+}
